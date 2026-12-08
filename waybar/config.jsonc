@@ -1,0 +1,58 @@
+{
+    "layer": "top",
+    "output": "DP-2",
+    "modules-left": ["tray"],
+    "modules-center": ["niri/window"],
+    "modules-right": ["pulseaudio", "clock"],
+    // laptop only: "modules-right": ["pulseaudio","backlight","battery", "clock"],
+    "sway/window": {
+        "max-length": 30
+    },
+
+    // right
+
+    "battery": {
+        "format": "{icon}   {capacity}%",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "clock": {
+        "format-alt": "{:%a, %d. %b  %H:%M}"
+    },
+    "pulseaudio": {
+      "scroll-step" : 2,
+      "format": "{icon} {volume: >3}%",
+      "format-bluetooth": "{icon} {volume: >3}%",
+      "format-muted": " muted",
+      "format-icons": {
+      "headphones": "",
+      "handsfree": "",
+      "headset": "",
+      "default": ["", ""]
+      }
+    },
+    "backlight" : {
+      "format": "{icon} {percent: >3}%",
+      "format-icons": ["", ""]
+    },
+    
+    // Left
+
+    "tray": {
+    "show-passive-items" : true,
+    "icon-size" : 20,
+    "spacing" : 15
+    },
+    "cpu": {
+      "format" : "{usage}%  "
+    },
+    "memory": {
+      "format" : "{}%  "
+    },
+    "temperature": {
+      "format" : "{temperatureC}°C {icon} ",
+      "format-icons": [
+      ""
+      ]
+    }
+}
+

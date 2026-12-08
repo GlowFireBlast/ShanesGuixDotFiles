@@ -1,0 +1,61 @@
+window#waybar
+{
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.modules-left,
+.modules-right
+{
+  padding : 2px;
+}
+
+/* right modules */
+#clock,
+#battery,
+#tray,
+#backlight,
+#pulseaudio
+{
+  color : white;
+  border-radius : 17px;
+  border : 2px solid;
+  margin : 2px;
+  padding : 8px 8px;
+  border-color : rgba(252, 222, 254, 0.9);
+  background-color : rgba(0, 0, 0, 0.4);
+  transition : border-color 1s;
+}
+
+#clock:hover,
+#battery:hover,
+#tray:hover,
+#backlight:hover,
+#pulseaudio:hover
+{
+  border-color : rgba(224, 154, 211, 1);
+}
+
+
+/* left modules */
+#cpu,
+#memory,
+#temperature,
+#tray
+{
+
+  color : black;
+  border-radius : 17px;
+  border : 2px solid;
+  margin : 2px;
+  padding : 8px 8px;
+  border-color : rgba(252, 222, 254, 0.9);
+  background-color : rgba(0, 0, 0, 0.4);
+  transition : border-color 1s;
+}
+#cpu:hover,
+#memory:hover,
+#temperature:hover,
+#tray:hover
+{
+  border-color : rgba(224, 154, 211, 1);
+}
