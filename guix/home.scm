@@ -6,8 +6,9 @@
 	     (gnu home services sound)
          (guix gexp))
 
-
 (home-environment
+
+;; cheeky packages
   (packages
       (map specification->package
 	   '("zsh"
@@ -18,13 +19,29 @@
 	     "font-google-noto-emoji"
 	     "bibata-cursor-theme")))
   (services
-    (list
-      (service home-dbus-service-type)
-      (simple-service 'flatpak-xdg-data-dirs
+   (list
+    (service home-dbus-service-type)
+    ;; fix flatpaks not showing in menus
+    (simple-service 'flatpak-xdg-data-dirs
         home-environment-variables-service-type
          '(("XDG_DATA_DIRS"
-                   . "$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:${XDG_DATA_DIRS}")))
+            . "$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:${XDG_DATA_DIRS}")))
+    ;; fix flatpaks not seeing SSL location and dying for some reason
+    (simple-service
+     'ssl-flatpak-fix
+     home-environment-variables-service-type
+     '(("SSL_CERT_FILE" . "/etc/ssl/certs/ca-certificates.crt")
+       ("CURL_CA_BUNDLE" . "/etc/ssl/certs/ca-certificates.crt")
+       ("SSL_CERT_DIR" . "/etc/ssl/certs")))
+    ;; other variables
+    (simple-service
+     'misc-home-variables
+     home-environment-variables-service-type
+     '(("GUIX_SANDBOX_EXTRA_SHARES" . "$HOME/harddrive")
+       ("EDITOR" . "emacs")
+       ("VISUAL" . "emacs")))
 
+      ;; make flatpaks auto update
       (simple-service
       'flatpak-init
       home-activation-service-type

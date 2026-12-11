@@ -56,7 +56,6 @@ cursor {
     xcursor-size 24
 }
 
-spawn-sh-at-startup "/home/shane/scripts/portalfix"
 spawn-at-startup "emacs" "--daemon"
 spawn-at-startup "xwayland-satellite"
 spawn-at-startup "waybar"
